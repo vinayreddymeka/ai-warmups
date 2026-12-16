@@ -57,21 +57,26 @@ def ask(prompt):
     )
 
 
-print(f"{'prompt':<8}{'chars':>7}{'input':>7}{'output':>8}")
-for label, prompt in PROMPTS.items():
-    response = ask(prompt)
-    print(
-        f"{label:<8}{len(prompt):>7}"
-        f"{response.prompt_eval_count:>7}{response.eval_count:>8}"
-    )
+def main():
+    print(f"{'prompt':<8}{'chars':>7}{'input':>7}{'output':>8}")
+    for label, prompt in PROMPTS.items():
+        response = ask(prompt)
+        print(
+            f"{label:<8}{len(prompt):>7}"
+            f"{response.prompt_eval_count:>7}{response.eval_count:>8}"
+        )
 
-# Unload the model so the first call below has to load it again
-ollama.generate(model=MODEL, keep_alive=0)
+    # Unload the model so the first call below has to load it again
+    ollama.generate(model=MODEL, keep_alive=0)
 
-print("\nlong prompt, sent twice")
-for attempt in ("first", "second"):
-    response = ask(PROMPTS["long"])
-    # Ollama reports durations in nanoseconds
-    load = response.load_duration / 1e9
-    total = response.total_duration / 1e9
-    print(f"{attempt:<8}load {load:.2f}s   total {total:.2f}s")
+    print("\nlong prompt, sent twice")
+    for attempt in ("first", "second"):
+        response = ask(PROMPTS["long"])
+        # Ollama reports durations in nanoseconds
+        load = response.load_duration / 1e9
+        total = response.total_duration / 1e9
+        print(f"{attempt:<8}load {load:.2f}s   total {total:.2f}s")
+
+
+if __name__ == "__main__":
+    main()
