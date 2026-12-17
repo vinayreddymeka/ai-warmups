@@ -1,0 +1,15 @@
+[project]
+name = "phase2-token-calculator"
+version = "0.1.0"
+description = "Compare local models on tokens, speed and cost, and rank sentences by meaning"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy>=2.5.5",
+    "ollama>=0.6.5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
